@@ -78,7 +78,7 @@ async function callAnthropic(prompt: string): Promise<string> {
 
 async function callOllama(prompt: string): Promise<string> {
   const baseUrl = process.env.OLLAMA_BASE_URL || "http://localhost:11434";
-  const model = process.env.OLLAMA_MODEL || "qwen3.8:27b";
+  const model = process.env.OLLAMA_MODEL || "muse-glimmer-1.5:30b";
   const res = await fetch(`${baseUrl}/v1/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

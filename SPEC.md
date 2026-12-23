@@ -47,6 +47,12 @@ Auth צריך לעדכן Site URL ו-Redirect URLs.
   מוצגת רק אז. 5 בדיקות, 216 בסך הכול. ה-UI של מסך הייבוא לא אומת ויזואלית (אין session
   מקומי). השינוי בו הוא רק התנאי של אזהרה קיימת.
 
+## שינוי: מודל Ollama ברירת-מחדל ל-muse-glimmer-1.5:30b (2026-12-23)
+
+- **השוואה עם הפרומפט האמיתי** על חוזה ונספח הארכה סינתטיים, בשני הנתיבים ובלי חשיבה: 80 מתוך 80 שדות נכונים, 4-12 שניות למסמך. החוזה הזכיר במבוא חוזה קודם, והמודל לא לקח ממנו תאריכים.
+- **דורש Ollama 0.40.25 ומעלה** וכ-20GB בכרטיס המסך. לחזרה למודל הקודם: `OLLAMA_MODEL=qwen3.8:27b`.
+- לא נבדק: חוזה אמיתי, ו-PDF סרוק (סריקות נשארות ב-Gemini).
+
 ## שינוי: מודל Ollama ברירת-מחדל ל-qwen3.8:27b (2026-09-23)
 
 - **ברירת-המחדל הקודמת `qwen2.5:7b` לא הייתה מותקנת במחשב של אמיר.** בלי `OLLAMA_MODEL` מוגדר, בחירה ב-Ollama הייתה נכשלת. ה-README תיעד עוד מוקדם יותר את `llama3.2`.
@@ -218,7 +224,7 @@ Auth צריך לעדכן Site URL ו-Redirect URLs.
 ### Stack
 - Next.js 16 (App Router), TypeScript, Tailwind v4
 - Supabase (PostgreSQL + Auth + Storage)
-- AI: Gemini 2.5 Flash (ברירת מחדל) / Claude Opus 4.6 / Ollama qwen3.8:27b
+- AI: Gemini 2.5 Flash (ברירת מחדל) / Claude Opus 4.6 / Ollama muse-glimmer-1.5:30b
 - Vercel (hosting + cron)
 
 ### DB
