@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <div className="min-h-screen flex" style={{ background: "var(--bg-base)" }}>
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 right-0 z-40 w-60 flex flex-col transition-transform duration-300
+        className={`fixed inset-y-0 right-0 z-50 lg:z-40 w-60 flex flex-col transition-transform duration-300
           ${mobileOpen ? "translate-x-0" : "translate-x-full"}
           lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen`}
         style={{ background: "var(--bg-surface)", borderLeft: "1px solid var(--border)" }}
@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
 
         {/* User */}
-        <div className="p-3" style={{ borderTop: "1px solid var(--border)" }}>
+        <div className="p-3" style={{ borderTop: "1px solid var(--border)", paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl" style={{ background: "var(--bg-elevated)" }}>
             <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
               style={{ background: "var(--accent-dim)", color: "var(--accent)" }}>
