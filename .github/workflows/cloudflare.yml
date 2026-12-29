@@ -8,8 +8,8 @@ name: Cloudflare
 
 on:
   push:
-    # עד המעבר הסופי נפרס מהענף. אחריו: main.
-    branches: [feature/cloudflare-workers]
+    # כל push ל-main פורס גם ל-Vercel (ci.yml), עד שיכובה בסוף המעבר.
+    branches: [main]
 
 permissions:
   contents: read
