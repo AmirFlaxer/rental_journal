@@ -14,6 +14,7 @@ import { apiGet, queryKeys } from "@/lib/api-client";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/lib/icons";
 import { formatCurrency } from "@/lib/domain/money";
+import { yearTabs } from "@/lib/domain/year-tabs";
 
 const EXPENSE_CAT_HE: Record<string, string> = {
   Maintenance: "תחזוקה",
@@ -1487,9 +1488,7 @@ export default function PropertyDetailPage() {
 
         {/* Expenses section */}
         {(() => {
-          const expenseYears = Array.from(
-            new Set(property.expenses.map((e) => new Date(e.date).getFullYear()))
-          ).sort((a, b) => b - a);
+          const expenseYears = yearTabs(property.expenses.map((e) => new Date(e.date).getFullYear()));
 
           const filteredExpenses = selectedExpenseYear
             ? property.expenses.filter((e) => new Date(e.date).getFullYear() === selectedExpenseYear)

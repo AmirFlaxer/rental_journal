@@ -7,6 +7,7 @@ import { apiGet, queryKeys } from "@/lib/api-client";
 import { getReceivedAmount } from "@/lib/domain/partial-payment";
 import { Icon } from "@/components/Icon";
 import { formatCurrency } from "@/lib/domain/money";
+import { yearTabs } from "@/lib/domain/year-tabs";
 
 const MONTHS_SHORT = [
   "ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני",
@@ -57,8 +58,7 @@ function deriveYears(properties: Property[]): number[] {
       }
     }
   }
-  if (years.size === 0) years.add(new Date().getFullYear());
-  return Array.from(years).sort((a, b) => b - a);
+  return yearTabs(years);
 }
 
 interface TaxTableData {

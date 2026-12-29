@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, queryKeys } from "@/lib/api-client";
 import { Icon } from "@/components/Icon";
 import { formatCurrency } from "@/lib/domain/money";
+import { yearTabs } from "@/lib/domain/year-tabs";
 
 const PROPERTY_TYPE_HE: Record<string, string> = {
   Apartment: "דירה",
@@ -97,7 +98,7 @@ function deriveYears(properties: PropertyRaw[]): number[] {
       if (exp.date) years.add(new Date(exp.date).getFullYear());
     }
   }
-  return Array.from(years).sort((a, b) => b - a);
+  return yearTabs(years);
 }
 
 function computeStats(properties: PropertyRaw[], year: number | null): {
