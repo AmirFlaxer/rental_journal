@@ -2,7 +2,7 @@
 // scheduled() שב-worker.ts, ולכן כאן ממופה כל תזמון לנתיב ה-API שלו.
 // התזמונים חייבים להיות זהים ל-triggers.crons ב-wrangler.jsonc (נאכף בבדיקה). השעות ב-UTC.
 export const CRON_ROUTES: Record<string, string> = {
-  "0 8 * * *": "/api/cron/notify",
+  "0 9 * * *": "/api/cron/notify",
   "0 8 16 * *": "/api/index-rates/refresh",
 };
 

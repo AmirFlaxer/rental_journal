@@ -7,7 +7,7 @@ const SECRET = "test-secret";
 
 describe("runCron", () => {
   it.each([
-    ["0 8 * * *", "/api/cron/notify"],
+    ["0 9 * * *", "/api/cron/notify"],
     ["0 8 16 * *", "/api/index-rates/refresh"],
   ])("קורא לנתיב הנכון עם הסוד: %s", async (cron, route) => {
     const fetchApp = vi.fn<(req: Request) => Promise<Response>>(async () => new Response("{}"));
@@ -22,7 +22,7 @@ describe("runCron", () => {
 
   it("נכשל בקול כשהנתיב מחזיר שגיאה, כדי שהריצה תסומן ככושלת ב-Cloudflare", async () => {
     const fetchApp = async () => new Response("Unauthorized", { status: 401 });
-    await expect(runCron("0 8 * * *", SECRET, fetchApp)).rejects.toThrow("/api/cron/notify: 401");
+    await expect(runCron("0 9 * * *", SECRET, fetchApp)).rejects.toThrow("/api/cron/notify: 401");
   });
 
   it("נכשל על תזמון לא מוכר בלי לקרוא לאפליקציה", async () => {
@@ -33,7 +33,7 @@ describe("runCron", () => {
 
   it("נכשל כש-CRON_SECRET חסר בלי לקרוא לאפליקציה", async () => {
     const fetchApp = vi.fn(async () => new Response("{}"));
-    await expect(runCron("0 8 * * *", undefined, fetchApp)).rejects.toThrow("CRON_SECRET");
+    await expect(runCron("0 9 * * *", undefined, fetchApp)).rejects.toThrow("CRON_SECRET");
     expect(fetchApp).not.toHaveBeenCalled();
   });
 });

@@ -9,6 +9,6 @@
   "preview_urls": false,
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rentaljournal" }],
-  "triggers": { "crons": ["0 8 * * *", "0 8 16 * *"] },
+  "triggers": { "crons": ["0 9 * * *", "0 8 16 * *"] },
   "observability": { "enabled": true }
 }
