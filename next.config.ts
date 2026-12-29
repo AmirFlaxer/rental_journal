@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pdf-parse", "mammoth"],
+  // next dev כותב כברירת מחדל הנחיות לתוך AGENTS.md. הקובץ מנוהל ידנית, ולכן זה כבוי.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       {
