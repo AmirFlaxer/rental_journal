@@ -32,8 +32,9 @@ description: Use when the user ends a work session - says "סגור את הסש�
 1. **גיט:** commit + push לכל שינוי שטרם נדחף.
 2. **מסמכי-האמת בריפו:** `SPEC.md` (מצב והחלטות) · `TODO.md` (משימות פתוחות) ·
    `docs/session-log.md` (בלוק-סשן חדש) · `docs/current_focus.md` (נקודת-הכניסה לסשן הבא).
-3. **זיכרון:** `~/.claude/projects/c--Projects-rental-journal/memory/` - קובץ הנושא + שורה
-   ב-`MEMORY.md`.
+3. **זיכרון:** דרך כלי הזיכרון (`memory_list`, `memory_read`, `memory_str_replace`), לא בקבצים.
+   התיקייה `projects/c--Projects-rental-journal/memory/` כבר לא קיימת. האינדקס נבנה בשרת לפי
+   שורת ה-`description` של כל זיכרון. עותק לקריאה: `~/.claude/cloud_memory_mirror/c--projects-rental-journal/`.
 
 ## שלב 2 - סריקת מקומות-השמירה (חובה, כל אחד בפקודה)
 
@@ -46,7 +47,7 @@ description: Use when the user ends a work session - says "סגור את הסש�
 
 - [ ] **`TODO.md`** - פריט שבוצע נשאר ברשימה? פריט חדש שעלה בסשן ואינו רשום?
 
-- [ ] **`memory/MEMORY.md`** - האם התיאורים עדיין **נכונים**? זה מה שנטען בתחילת כל סשן.
+- [ ] **תיאורי הזיכרונות** (`memory_list`, או `MEMORY.md` בעותק המקומי) - האם הם עדיין **נכונים**? זה מה שנטען בתחילת כל סשן.
   **תיאור מיושן גרוע מהיעדר תיאור.**
 
 - [ ] **`~/.claude/LESSONS.md`** - האם עלה לקח **חוצה-פרויקטים**? לא כל לקח פרויקטלי שייך
@@ -74,12 +75,12 @@ description: Use when the user ends a work session - says "סגור את הסש�
    ```bash
    git log --oneline -20
    git diff --stat HEAD~5..HEAD
-   ls -lt ~/.claude/projects/c--Projects-rental-journal/memory/ | head
+   ls -lt ~/.claude/cloud_memory_mirror/c--projects-rental-journal/ | head
    ```
 
 2. **לעבור פריט-פריט** ולשאול לכל אחד: איפה הוא חי אחרי שהסשן ייסגר?
-   - החלטה או כיוון שנבחר: `memory/project_*.md` או `SPEC.md`
-   - הנחיה של אמיר על **איך לעבוד**: `memory/feedback_*.md`
+   - החלטה או כיוון שנבחר: זיכרון `project_*.md` או `SPEC.md`
+   - הנחיה של אמיר על **איך לעבוד**: זיכרון `feedback_*.md`
    - לקח שיחזור בפרויקט אחר: `~/.claude/LESSONS.md`
    - עבודה שנקטעה והצעד-הבא: `docs/current_focus.md`
    - שינוי סכימה שהורץ בפרודקשן: `supabase/migrations/README.md`
