@@ -37,7 +37,7 @@ npx tsc --noEmit && npm run lint && npx vitest run && npm run build
 ```bash
 ADB="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"
 "$ADB" devices    # לוודא 3694e208 ברשימה
-"$ADB" -s 3694e208 shell am start -a android.intent.action.VIEW -d "https://rentaljournal.vercel.app/dashboard" com.android.chrome
+"$ADB" -s 3694e208 shell am start -a android.intent.action.VIEW -d "https://rentaljournal.amirflaxer.workers.dev/dashboard" com.android.chrome
 sleep 5
 "$ADB" -s 3694e208 exec-out screencap -p > <scratchpad>/device.png
 ```
